@@ -216,6 +216,9 @@ model Vehicle {
 
   createdAt         DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
+
+  // Index foreign-key lookups for joins and deletes.
+  @@index([carOwnerId])
 }
 
 // ------------------------------------------
@@ -265,6 +268,10 @@ model Agreement {
 
   createdAt             DateTime    @default(now())
   updatedAt             DateTime    @updatedAt
+
+  // Index foreign-key lookups for joins and deletes.
+  @@index([companyId])
+  @@index([vehicleId])
 }
 
 // ------------------------------------------
@@ -336,6 +343,11 @@ model DutyLog {
 
   @@index([driverId, date, companyId])
   @@index([agreementId])
+
+  // Index foreign-key lookups for joins and deletes.
+  @@index([approvedById])
+  @@index([companyId])
+  @@index([vehicleId])
 }
 
 // ------------------------------------------
@@ -355,6 +367,10 @@ model ExpenseClaim {
   status       ClaimStatus @default(PENDING)
 
   createdAt    DateTime    @default(now())
+
+  // Index foreign-key lookups for joins and deletes.
+  @@index([driverId])
+  @@index([dutyLogId])
 }
 
 // ------------------------------------------
@@ -373,6 +389,9 @@ model MaintenanceLog {
   serviceDate  DateTime @default(now())
 
   createdAt    DateTime @default(now())
+
+  // Index foreign-key lookups for joins and deletes.
+  @@index([vehicleId])
 }
 
 // ------------------------------------------
@@ -421,6 +440,9 @@ model OwnerPayout {
   transactionRef String?
 
   createdAt      DateTime        @default(now())
+
+  // Index foreign-key lookups for joins and deletes.
+  @@index([ownerId])
 }
 
 // ------------------------------------------
@@ -436,6 +458,9 @@ model EmergencyAlert {
   isResolved  Boolean       @default(false)
 
   createdAt   DateTime      @default(now())
+
+  // Index foreign-key lookups for joins and deletes.
+  @@index([driverId])
 }
 
 model AuditLog {
@@ -449,6 +474,9 @@ model AuditLog {
   newValue    String?  // JSON string
 
   createdAt   DateTime @default(now())
+
+  // Index foreign-key lookups for joins and deletes.
+  @@index([adminId])
 }
 
 // Stores HMACs of login identifiers, never raw phone numbers or IP addresses.
